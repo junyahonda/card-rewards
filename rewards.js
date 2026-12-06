@@ -35,6 +35,6 @@ export function rankCandidates(values) {
         extra += Math.min(annual, 6000) * .02;
       } else extra += annual * Math.max(0, rate - baselineRate);
     }
-    return { ...card, extra };
+    return { ...card, extra: Math.round(extra * 100) / 100 };
   }).sort((a,b) => b.extra - a.extra || a.name.localeCompare(b.name));
 }
