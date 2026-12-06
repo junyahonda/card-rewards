@@ -17,4 +17,6 @@ function render(focus = false) {
 }
 form.addEventListener('submit',event => {event.preventDefault();render(true);});
 form.addEventListener('input',() => { if (form.checkValidity()) render(); else error.textContent = 'Use whole-dollar amounts from $0 to $100,000.'; });
+// History form restoration can happen after pageshow; read restored values next task.
+window.addEventListener('pageshow', () => setTimeout(() => render(), 0));
 render();

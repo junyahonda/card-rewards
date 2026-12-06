@@ -14,4 +14,5 @@ function render() {
   document.querySelector('#lookup-result').innerHTML = `<span class="recommend-label">YOUR CHECKOUT PICK</span><h3>${winner}</h3><div class="comparison-row"><span>Chase Freedom Flex</span><strong>${rates.chase}%</strong></div><div class="comparison-row"><span>Discover it Cash Back</span><strong>${rates.discover}%</strong></div><p class="lookup-note">${note}</p>`;
 }
 for (const el of [purchase, chase, discover]) el.addEventListener('change', render);
+window.addEventListener('pageshow', () => setTimeout(render, 0));
 render();
