@@ -13,6 +13,7 @@ let lastValid = loadSpending(storage) ?? examples;
 const setInputs = values => inputs.forEach(input => { input.value = values[input.id]; });
 setInputs(lastValid);
 let edited = false;
+let dirty = false;
 
 // Native validation is disabled only after JS loads so all errors can be shown
 // inline together and the last complete comparison can remain visible.
@@ -51,6 +52,7 @@ function render(focus = false, persist = false) {
       storageNote.textContent = saveSpending(storage, values)
         ? 'Amounts saved only on this device. Reset to example clears saved amounts.'
         : 'Device storage is unavailable. These amounts will not be saved after you leave.';
+      dirty = false;
     }
     document.querySelector('#spend-total').textContent = money(categories.reduce((total,key) => total + values[key],0));
     const ranked = rankCandidates(values);
@@ -65,6 +67,7 @@ if (!storage) storageNote.textContent = 'Device storage is unavailable. These am
 form.addEventListener('submit',event => {event.preventDefault();render(true, true);});
 form.addEventListener('input',() => {
   edited = true;
+  dirty = true;
   if (validate()) comparisonStatus.textContent = 'Showing your previous comparison. Finish editing or choose “Find my best fit” to update it.';
 });
 // Commit a completed edit, not transient keystrokes such as 99999 while typing
@@ -73,13 +76,14 @@ form.addEventListener('change', () => render(false, true));
 // Closing/reloading while a valid nonempty field is still focused should save it.
 // An unfinished blank or bad edit must not replace the saved comparison.
 window.addEventListener('pagehide', () => {
-  if (inputs.every(input => input.validity.valid && input.value !== '')) render(false, true);
+  if (dirty && inputs.every(input => input.validity.valid && input.value !== '')) render(false, true);
 });
 document.querySelector('#reset-spending').addEventListener('click', () => {
   try { storage?.removeItem(STORAGE_KEY); } catch { /* Calculations still work without storage. */ }
   setInputs(examples);
   lastValid = examples;
   edited = true;
+  dirty = false;
   storageNote.textContent = 'Example amounts restored. Your next valid edit will be saved only on this device.';
   render();
 });
