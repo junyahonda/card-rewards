@@ -4,6 +4,7 @@ const error = document.querySelector('#form-error');
 const money = value => new Intl.NumberFormat('en-US', {style:'currency', currency:'USD', maximumFractionDigits:0}).format(value);
 function render(focus = false) {
   try {
+    if (!form.checkValidity()) throw new RangeError('Use whole-dollar amounts from $0 to $100,000.');
     const values = normalizeSpending(Object.fromEntries(categories.map(key => [key, document.getElementById(key).value])));
     document.querySelector('#spend-total').textContent = money(categories.reduce((total,key) => total + values[key],0));
     const ranked = rankCandidates(values);
