@@ -24,7 +24,8 @@ details a{padding:8px 0}
   .page-nav,.rate-callout,.owned-pills>span:not(.owned-label),.spend-field input{background:#263b30;border-color:var(--line)}
   .lookup,.result-card.best{background:#293d2a;border-color:#6b8558}
   .result-bottom,.regular-rates>div,.comparison-row,.lookup-output{border-color:var(--line)}
-  .eyebrow,h1 em,.detail-number,.recommend-label,.lookup label[for=purchase],.checks legend{color:#bfd39a}
+  .eyebrow,.step-label,h1 em,.detail-number,.recommend-label,.lookup label[for=purchase],.checks legend{color:#bfd39a}
+  input[type=checkbox]{accent-color:#bfd39a}
   .issuer,.fine-print,.card-badge{color:var(--muted)}
   .card-badge{border-color:var(--line)}
   .category-tags span{background:#29434d;color:#d3e7ed}
