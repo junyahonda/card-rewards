@@ -1,4 +1,4 @@
-const CACHE = 'cardwise-pages-v3';
+const CACHE = 'cardwise-pages-v4';
 const FILES = ['index.html', 'picker.html', 'styles.css', 'app.js', 'picker.js', 'rewards.js', 'spending-store.js', 'site.js', 'favicon.svg', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 const assets = new Set(FILES.map(file => new URL(file, self.registration.scope).href));
 
