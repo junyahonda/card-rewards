@@ -14,7 +14,7 @@ export const categories = ['groceries', 'gas', 'online', 'dining', 'entertainmen
 export function normalizeSpending(values) {
   return Object.fromEntries(categories.map(key => {
     const n = Number(values[key] ?? 0);
-    if (!Number.isFinite(n) || n < 0 || n > 100000) throw new RangeError('Enter amounts from $0 to $100,000.');
+    if (!Number.isInteger(n) || n < 0 || n > 100000) throw new RangeError('Use whole-dollar amounts from $0 to $100,000.');
     return [key, n];
   }));
 }

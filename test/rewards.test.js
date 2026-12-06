@@ -32,5 +32,5 @@ test('ranking changes with spending and empty wallet spend is zero', () => {
   assert.ok(rankCandidates(spend({})).every(c => c.extra === 0));
 });
 test('invalid inputs never create negative, infinite or misleading estimates', () => {
-  for (const bad of [-1,NaN,Infinity,100001,'bad']) assert.throws(() => normalizeSpending(spend({gas:bad})),RangeError);
+  for (const bad of [-1,NaN,Infinity,100001,'bad',1.5]) assert.throws(() => normalizeSpending(spend({gas:bad})),RangeError);
 });
