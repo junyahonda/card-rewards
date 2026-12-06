@@ -6,6 +6,7 @@ const money = value => new Intl.NumberFormat('en-US', {style:'currency', currenc
 const inputs = categories.map(key => document.getElementById(key));
 const examples = normalizeSpending(Object.fromEntries(inputs.map(input => [input.id, input.defaultValue])));
 const storageNote = document.querySelector('#storage-note');
+const comparisonStatus = document.querySelector('#comparison-status');
 let storage;
 try { storage = window.localStorage; } catch { /* Private browsing may disable storage. */ }
 let lastValid = loadSpending(storage) ?? examples;
@@ -25,7 +26,7 @@ for (const input of inputs) {
   input.setAttribute('aria-describedby', message.id);
 }
 
-function render(focus = false, persist = false) {
+function validate(focus = false) {
     const invalid = inputs.filter(input => {
       const bad = !input.validity.valid;
       input.setAttribute('aria-invalid', String(bad));
@@ -35,10 +36,15 @@ function render(focus = false, persist = false) {
       return bad;
     });
     error.textContent = invalid.length ? 'Correct the highlighted amounts. Your total and comparison still show your last valid amounts.' : '';
+    comparisonStatus.textContent = invalid.length ? 'Showing your last valid amounts until the highlighted fields are corrected.' : '';
     if (invalid.length) {
       if (focus) invalid[0].focus();
-      return;
     }
+    return invalid.length === 0;
+}
+
+function render(focus = false, persist = false) {
+    if (!validate(focus)) return;
     const values = normalizeSpending(Object.fromEntries(inputs.map(input => [input.id, input.value])));
     lastValid = values;
     if (persist) {
@@ -57,7 +63,18 @@ function render(focus = false, persist = false) {
 }
 if (!storage) storageNote.textContent = 'Device storage is unavailable. These amounts will not be saved after you leave.';
 form.addEventListener('submit',event => {event.preventDefault();render(true, true);});
-form.addEventListener('input',() => { edited = true; render(false, true); });
+form.addEventListener('input',() => {
+  edited = true;
+  if (validate()) comparisonStatus.textContent = 'Showing your previous comparison. Finish editing or choose “Find my best fit” to update it.';
+});
+// Commit a completed edit, not transient keystrokes such as 99999 while typing
+// an out-of-range amount. An intentionally cleared field counts as zero here.
+form.addEventListener('change', () => render(false, true));
+// Closing/reloading while a valid nonempty field is still focused should save it.
+// An unfinished blank or bad edit must not replace the saved comparison.
+window.addEventListener('pagehide', () => {
+  if (inputs.every(input => input.validity.valid && input.value !== '')) render(false, true);
+});
 document.querySelector('#reset-spending').addEventListener('click', () => {
   try { storage?.removeItem(STORAGE_KEY); } catch { /* Calculations still work without storage. */ }
   setInputs(examples);

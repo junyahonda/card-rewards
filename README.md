@@ -29,7 +29,7 @@ Update the quarter, deadlines, visible category labels, `rewards.js` date bounda
 
 All links, source disclosures and bonus checkbox labels have at least 44px touch targets. The theme follows the device’s light/dark preference.
 
-Valid picker amounts are saved in localStorage on this device, never sent to a server. “Reset to example” removes the saved amounts. Invalid or incomplete edits are marked next to their field and leave the last complete total/comparison visible, with an explicit notice. Storage denial or corrupt saved data falls back to the example without blocking calculations.
+Completed valid picker edits are saved in localStorage on this device, never sent to a server. Leaving/reloading also saves a valid nonempty edit even while focused. “Reset to example” removes the saved amounts. Invalid or incomplete edits are marked next to their field and leave the pre-edit total/comparison visible, with an explicit notice; transient keystrokes do not overwrite saved estimates. A deliberately cleared field counts as zero once you finish editing or submit. Storage denial or corrupt saved data falls back to the example without blocking calculations.
 
 After the first online visit finishes installing the service worker, both pages and their calculators can reload offline. A notice distinguishes saved pages from current issuer information. The manifest and 192px/512px icons support standalone home-screen installation in compatible browsers. Google Fonts is optional; system font fallbacks work offline.
 
