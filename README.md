@@ -25,4 +25,12 @@ Rates were checked December 6, 2026. Official issuer URLs appear in each page's 
 
 Update the quarter, deadlines, visible category labels, `rewards.js` date boundaries and tests together. Once Q4 expires, the dashboard displays an archive warning and the calculator automatically disables old quarterly bonuses. The card picker uses regular year-round wallet rates, not a prediction of rotating categories; its disclosures explain why this can overstate incremental rewards.
 
-No personal data is sent or persisted by the app. Google Fonts is optional; system font fallbacks work offline. No analytics, accounts or affiliate links.
+## Phone and offline behavior
+
+All links, source disclosures and bonus checkbox labels have at least 44px touch targets. The theme follows the device’s light/dark preference.
+
+Valid picker amounts are saved in localStorage on this device, never sent to a server. “Reset to example” removes the saved amounts. Invalid or incomplete edits are marked next to their field and leave the last complete total/comparison visible, with an explicit notice. Storage denial or corrupt saved data falls back to the example without blocking calculations.
+
+After the first online visit finishes installing the service worker, both pages and their calculators can reload offline. A notice distinguishes saved pages from current issuer information. The manifest and 192px/512px icons support standalone home-screen installation in compatible browsers. Google Fonts is optional; system font fallbacks work offline.
+
+When changing app-shell files, bump the cache version in `sw.js` and keep its file list in sync with `scripts/build.mjs`. Network responses are preferred to cached pages so rate updates remain fresh. Update the offline rate-check date in `site.js` alongside the visible dates when refreshing rates. No analytics, accounts or affiliate links.
