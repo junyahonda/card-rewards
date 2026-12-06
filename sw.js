@@ -1,4 +1,4 @@
-const CACHE = 'cardwise-pages-v2';
+const CACHE = 'cardwise-pages-v3';
 const FILES = ['index.html', 'picker.html', 'styles.css', 'app.js', 'picker.js', 'rewards.js', 'spending-store.js', 'site.js', 'favicon.svg', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 const assets = new Set(FILES.map(file => new URL(file, self.registration.scope).href));
 
@@ -17,6 +17,7 @@ self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
   url.search = '';
+  url.hash = '';
   if (url.href === self.registration.scope) url.pathname += 'index.html';
   if (!assets.has(url.href)) return;
 
