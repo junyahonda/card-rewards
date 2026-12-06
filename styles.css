@@ -4,3 +4,37 @@
 @media(max-width:800px){.site-header{padding:20px 25px}.header-note{display:none}.container{padding:0 25px}.hero{grid-template-columns:1.1fr 1fr}h1{font-size:44px}.hero-art{transform:scale(.8);transform-origin:left center;width:300px;margin-left:-15px}.wallet-card{padding:21px 20px 0}.card-badge{display:none}.card-footer{margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px}.bonus-block{gap:12px}.big-rate{font-size:49px}.bonus-block p{font-size:8px}.lookup{gap:28px;padding:26px}.picker-layout{grid-template-columns:290px 1fr;gap:22px}.result-card{padding:19px}.result-main{align-items:start;gap:10px}.result-money strong{font-size:27px}.result-main h3{font-size:15px}.results-section>.section-heading{display:block}.filter-pill{display:inline-block;margin-top:8px}}
 @media(max-width:600px){body{font-size:14px}.site-header{padding:16px 21px}.brand{font-size:23px}.source-link{font-size:10px}.container{padding:0 21px}.page-nav{display:flex;margin:23px 0 0;padding:4px;gap:3px}.page-nav a{flex:1;justify-content:space-between;font-size:11px;padding:9px 12px;gap:8px;white-space:nowrap}.page-nav a span{font-size:9px}.hero{display:block;padding:30px 0 24px;min-height:0;position:relative}.eyebrow{font-size:8px;letter-spacing:1.4px;margin-bottom:14px}h1{font-size:43px;letter-spacing:-2px}.hero-copy{font-size:12px;line-height:1.8;margin-top:17px}.hero-art{height:190px;margin:12px auto -7px;transform:scale(.75);transform-origin:top center;width:370px;max-width:100%}.art-chase{top:5px;left:15px}.art-discover{top:94px;left:115px}.orbit{inset:0 0 -60px}.spark-one{right:-6px;top:18px}.spark-two{left:9px;bottom:-42px}.quarter-bar{font-size:9px;padding:14px 0;gap:6px}.quarter-bar strong{font-size:10px;margin-right:5px}.quarter-dates{font-size:9px}.status-dot{width:5px;height:5px;margin-right:6px}.section-heading{margin-top:26px;margin-bottom:15px}h2{font-size:20px;letter-spacing:-.65px}.section-heading>.muted{display:none}.wallet-grid{grid-template-columns:1fr;gap:17px}.wallet-card{padding:22px 23px 0;border-radius:18px}.card-heading h3{font-size:22px}.card-badge{display:block;font-size:6px}.bonus-block{padding-top:23px;gap:19px}.big-rate{font-size:58px}.big-rate span{font-size:29px}.bonus-block strong{font-size:12px}.bonus-block p{font-size:9px}.category-tags span{font-size:9px}.rate-callout{font-size:11px;margin-top:16px;min-height:0}.regular-rates>div{font-size:11px;min-height:37px}.card-footer{margin-left:-23px;margin-right:-23px;padding:13px 23px;font-size:10px}.card-footer a{min-height:32px}.fine-print{font-size:9px;line-height:1.8}.lookup{grid-template-columns:1fr;padding:26px 23px;gap:24px;margin-top:28px;border-radius:18px}.lookup h2{font-size:22px}.lookup .eyebrow{font-size:8px}.lookup-output{border-top:1px solid #d1ddc2;padding-top:18px}.lookup-output h3{font-size:25px;margin-bottom:8px}.checks{display:flex;flex-direction:column}.checks label{min-height:38px;font-size:10px}.lookup-note{font-size:10px}.detail-grid{grid-template-columns:1fr;gap:23px;margin-top:23px}.details-section{padding:31px 0}.details-section h2{font-size:18px}.detail-number{float:left;margin:1px 15px 25px 0}.detail-grid h3{font-size:12px}.detail-grid p{font-size:11px}.next-card{display:block;padding:27px 25px;border-radius:18px}.next-card h2{font-size:25px}.next-card .button{margin-top:23px;width:100%}.next-card .eyebrow{font-size:8px}footer{margin-top:6px;padding-top:29px}footer>p{font-size:9px}details{font-size:10px}.footer-bottom{font-size:9px}.footer-bottom>span{font-size:8px}.picker-hero{padding:32px 0 28px}.picker-hero h1{font-size:40px;letter-spacing:-2px}.picker-hero .eyebrow{font-size:7.5px;letter-spacing:1.1px}.owned-pills{margin-top:22px;gap:6px}.owned-pills>span:not(.owned-label){font-size:9px;padding:6px 9px}.owned-label{display:block;width:100%;margin:3px 0 0;font-size:9px}.picker-layout{grid-template-columns:1fr;gap:31px}.spend-panel{padding:24px;border-radius:18px}.spend-panel h2{font-size:23px}.spend-field{margin-bottom:12px}.spend-field label{font-size:12px}.spend-field>div{width:108px}.spend-field input{font-size:13px;min-height:46px}.spend-field>div>span{top:12px}.spend-total{font-size:12px}.spend-panel .button{font-size:12px;min-height:49px}.results-section>.section-heading{display:flex;align-items:center;gap:8px}.results-section h2{font-size:19px;max-width:200px}.filter-pill{font-size:8px;margin:0}.results-intro{font-size:11px}.result-card{padding:20px 21px;border-radius:16px}.result-main h3{font-size:17px;max-width:180px}.result-main{margin-top:14px;align-items:center}.result-money strong{font-size:30px}.result-money span{font-size:8px}.result-rate{font-size:9px}.result-description{font-size:10px}.result-bottom{font-size:9px}.result-bottom a{min-height:32px}.methodology{margin-top:26px;padding-top:27px}.methodology h2{font-size:22px}.methodology .eyebrow{font-size:8px}.methodology .detail-grid{gap:21px}.methodology details{margin-top:24px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Touch targets include the whitespace around a label, not just its text. */
+a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+.card-footer a,.result-bottom a,.checks label{min-height:44px}
+summary{min-height:44px;padding:12px 0;cursor:pointer}
+details a{padding:8px 0}
+.footer-bottom{flex-wrap:wrap}
+.spend-field{flex-wrap:wrap}
+.field-error{flex-basis:100%;margin:6px 0 0;color:#a52d16;font-size:12px}
+.spend-field input[aria-invalid=true]{border:2px solid #a52d16}
+.reset-spending{border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 14px;background:var(--white);color:var(--ink);cursor:pointer}
+.connection-notice{margin-top:20px}
+
+@media(prefers-color-scheme:dark){
+  :root{color-scheme:dark;--ink:#e3eee7;--muted:#afbcaf;--paper:#14231f;--line:#3c5146;--white:#20332b;--green:#315d4b}
+  .skip{background:var(--white)}
+  .wallet-card,.spend-panel,.result-card{background:var(--white);border-color:var(--line)}
+  .page-nav,.rate-callout,.owned-pills>span:not(.owned-label),.spend-field input{background:#263b30;border-color:var(--line)}
+  .lookup,.result-card.best{background:#293d2a;border-color:#6b8558}
+  .result-bottom,.regular-rates>div,.comparison-row,.lookup-output{border-color:var(--line)}
+  .eyebrow,h1 em,.detail-number,.recommend-label,.lookup label[for=purchase],.checks legend{color:#bfd39a}
+  .issuer,.fine-print,.card-badge{color:var(--muted)}
+  .card-badge{border-color:var(--line)}
+  .category-tags span{background:#29434d;color:#d3e7ed}
+  .discover .category-tags span{background:#4b3725;color:#f8d0a3}
+  .status-dot{box-shadow:0 0 0 4px #31452d}
+  select{background:var(--white);border-color:var(--line)}
+  .orbit{background:radial-gradient(ellipse,#2e422d 0,transparent 65%);border-color:#526448}
+  .lookup-note{color:var(--muted)}
+  .next-card .button{color:#1c332f}
+  .field-error,.form-error{color:#ffb6a3}
+  .spend-field input[aria-invalid=true]{border-color:#ffb6a3}
+  .notice{background:#423d22;color:#f2e4b0;border-color:#897b44}
+}

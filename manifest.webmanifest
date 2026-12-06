@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Cardwise · Your card rewards",
+  "short_name": "Cardwise",
+  "description": "Your cashback rates and a smarter next-card comparison, on this device.",
+  "lang": "en-US",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f0",
+  "theme_color": "#163c35",
+  "icons": [
+    {"src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

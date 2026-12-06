@@ -1,5 +1,5 @@
 import { mkdir, copyFile, rm, readFile } from 'node:fs/promises';
-const files = ['index.html','picker.html','styles.css','app.js','picker.js','rewards.js','favicon.svg'];
+const files = ['index.html','picker.html','styles.css','app.js','picker.js','rewards.js','spending-store.js','favicon.svg','site.js','sw.js','manifest.webmanifest','icon-192.png','icon-512.png'];
 await rm('dist', {recursive:true,force:true});
 await mkdir('dist');
 for (const file of files) await copyFile(file, `dist/${file}`);
